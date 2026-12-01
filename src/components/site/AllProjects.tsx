@@ -30,7 +30,7 @@ export function AllProjects() {
     <Section
       id="all-projects"
       title="All projects"
-      intro={`${liveProjectCount} live projects online, including client sites, AI tools and sample builds.`}
+      intro={`${liveProjectCount} live projects online, including client sites, AI tools .`}
     >
       <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
         {projectFilters.map(({ id, label }) => (
