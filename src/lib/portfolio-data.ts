@@ -9,6 +9,8 @@ export type Project = {
   liveUrl: string;
   category: ProjectCategory;
   features: string[];
+  /** The site is down or closed, so it is left out of the live count. */
+  offline?: boolean;
   /** Keep the URL here but do not show a link button. */
   hideLink?: boolean;
   /** Short badge on the card, e.g. "No longer live". */
@@ -276,6 +278,7 @@ export const projects: Project[] = [
     image: "reve",
     technologies: ["React", "Vite", "Cookiebot"],
     liveUrl: "https://www.reveliving.co.uk/",
+    offline: true,
     category: "client",
     note: "No longer live",
     features: [
@@ -338,6 +341,7 @@ export const projects: Project[] = [
     image: "nexokart",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://www.nexokart.shop/",
+    offline: true,
     category: "client",
     features: [
       "Product catalog",
@@ -380,6 +384,7 @@ export const projects: Project[] = [
     image: "house",
     technologies: ["WordPress", "WooCommerce", "PHP"],
     liveUrl: "https://house-of-serene.raisaaz.com/",
+    offline: true,
     category: "client",
     features: [
       "E-commerce functionality",
@@ -727,8 +732,8 @@ export const projects: Project[] = [
 
 export const featuredProjectIds: number[] = [44, 45, 43, 41, 3, 39];
 
-export const featuredProjects = featuredProjectIds.map(
-  (id) => projects.find((project) => project.id === id)!,
+export const featuredProjects = featuredProjectIds.map((id) =>
+  projects.find((project) => project.id === id)!,
 );
 
 export const otherProjects = projects.filter(
@@ -744,3 +749,8 @@ export const projectFilters = [
   { id: "ai", label: "AI Projects" },
   { id: "sample", label: "Sample Builds" },
 ] as const;
+
+/** Projects with a public link that is currently working. */
+export const liveProjectCount = projects.filter(
+  (project) => project.liveUrl && !project.hideLink && !project.offline,
+).length;

@@ -1,6 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
-import { otherProjects, projectFilters, type Project } from "@/lib/portfolio-data";
+import {
+  liveProjectCount,
+  otherProjects,
+  projectFilters,
+  type Project,
+} from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
 import {
   cardClass,
@@ -25,7 +30,7 @@ export function AllProjects() {
     <Section
       id="all-projects"
       title="All projects"
-      intro="More client sites, software, AI tools and sample builds."
+      intro={`${liveProjectCount} live projects online, including client sites, AI tools and sample builds.`}
     >
       <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
         {projectFilters.map(({ id, label }) => (
