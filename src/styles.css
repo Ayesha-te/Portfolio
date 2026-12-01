@@ -67,9 +67,9 @@
 :root {
   --radius: 0.625rem;
   /* Brand palette */
-  --background: oklch(0.978 0.006 95);
+  --background: oklch(0.99 0.002 95);
   --foreground: oklch(0.205 0.014 248);
-  --surface: oklch(0.998 0.002 95);
+  --surface: oklch(0.965 0.006 95);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.205 0.014 248);
   --popover: oklch(1 0 0);
@@ -78,15 +78,15 @@
   --primary-foreground: oklch(0.992 0.002 95);
   --secondary: oklch(0.946 0.007 95);
   --secondary-foreground: oklch(0.205 0.014 248);
-  --muted: oklch(0.952 0.007 95);
-  --muted-foreground: oklch(0.52 0.021 246);
-  --accent: oklch(0.63 0.112 197);
+  --muted: oklch(0.945 0.007 95);
+  --muted-foreground: oklch(0.45 0.02 246);
+  --accent: oklch(0.47 0.085 180);
   --accent-foreground: oklch(0.992 0.002 95);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.91 0.008 95);
   --input: oklch(0.91 0.008 95);
-  --ring: oklch(0.63 0.112 197);
+  --ring: oklch(0.47 0.085 180);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -154,10 +154,6 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(circle at top, rgba(13, 148, 136, 0.08), transparent 28rem),
-      radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.08), transparent 22rem),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(248, 249, 251, 0.95));
   }
 
   h1,
@@ -167,6 +163,21 @@
   .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    * {
+      transition: none !important;
+    }
   }
 
   ::selection {

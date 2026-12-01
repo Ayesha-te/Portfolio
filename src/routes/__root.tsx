@@ -10,8 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import faviconIcon from "../assets/favicon.png";
-import socialImage from "../assets/ME.png";
+import { SITE_URL } from "../lib/portfolio-data";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -74,46 +73,38 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+const title = "Ayesha Jahangir | Websites, E-commerce and Business Software";
+const description =
+  "I build websites, online stores, business software and AI features for small businesses. See my work and message me on WhatsApp.";
+const socialImage = `${SITE_URL}/og-image.jpg`;
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ayesha Jahangir | Portfolio" },
-      {
-        name: "description",
-        content:
-          "Project-first portfolio for Ayesha Jahangir featuring client work, sample builds, AI products, and direct contact links.",
-      },
+      { title },
+      { name: "description", content: description },
       { name: "author", content: "Ayesha Jahangir" },
-      { property: "og:title", content: "Ayesha Jahangir | Portfolio" },
-      {
-        property: "og:description",
-        content:
-          "Project-first portfolio for Ayesha Jahangir featuring client work, sample builds, AI products, and direct contact links.",
-      },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: socialImage },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: title },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: socialImage },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", type: "image/png", href: faviconIcon },
-      { rel: "apple-touch-icon", href: faviconIcon },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://api.fontshare.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&f[]=general-sans@400,500,600&display=swap",
+        href: "https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=satoshi@400,500,700&display=swap",
       },
     ],
   }),

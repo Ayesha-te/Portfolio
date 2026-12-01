@@ -1,4 +1,4 @@
-export type ProjectCategory = "Client Work" | "Sample Builds" | "AI & LLM" | "Graphics";
+export type ProjectCategory = "client" | "software" | "ai" | "sample" | "graphics";
 
 export type Project = {
   id: number;
@@ -9,12 +9,18 @@ export type Project = {
   liveUrl: string;
   category: ProjectCategory;
   features: string[];
+  /** Keep the URL here but do not show a link button. */
+  hideLink?: boolean;
+  /** Short badge on the card, e.g. "No longer live". */
+  note?: string;
+  /** Only add real numbers here. Shown on Selected Work cards. */
+  result?: string;
+  mobileImage?: string;
+  enlargeImage?: string;
 };
 
 export const profile = {
   name: "Ayesha Jahangir",
-  tagline:
-    "Full Stack Developer building polished websites, e-commerce platforms, and AI-powered products.",
   location: "Pakistan",
   availability: "Available for freelance projects and collaborative builds",
   email: "ayeshajahangir280@gmail.com",
@@ -22,122 +28,126 @@ export const profile = {
   whatsapp: "923144217577",
   github: "https://github.com/Ayesha-te",
   linkedin: "https://www.linkedin.com/in/ayesha-jahangir-b26744274/",
-  cvUrl: "/ayesha-jahangir-cv.pdf",
-  cvAsset: "MyCV.pdf",
-  heroImage: "ME.png",
-  heroSummary:
-    "Passionate about creating innovative web solutions and using Large Language Models to build intelligent applications that improve real user experiences.",
-  roles: ["Web Developer", "LLM Programmer", "AI Enthusiast", "Full Stack Developer"],
-  aboutTitle: "Passionate Developer and AI Enthusiast",
-  aboutBody: [
-    "I am a dedicated web developer with over 4 years of experience creating modern, scalable applications. My work spans frontend systems, business websites, e-commerce, WordPress builds, and backend development with Node.js, Express.js, MongoDB, Django, and FastAPI.",
-    "Recently, I have been going deeper into AI product work, building OpenAI and LangChain powered tools that help businesses automate workflows, search knowledge, and deliver smarter digital experiences.",
-  ],
-  stats: [
-    { value: "2+", label: "Years Experience" },
-    { value: "10+", label: "Technologies Mastered" },
-    { value: "98%", label: "Client Satisfaction" },
-    { value: "100%", label: "On-time Delivery" },
-  ],
 };
 
-export const serviceHighlights = [
-  {
-    title: "Full Stack Development",
-    description: "Expert in React, Django, JavaScript, and modern web technologies.",
-  },
-  {
-    title: "LLM Integration",
-    description: "Specialized in integrating AI models and building intelligent applications.",
-  },
-  {
-    title: "Performance Optimization",
-    description: "Focused on creating fast, scalable, and efficient web solutions.",
-  },
-  {
-    title: "Best Practices",
-    description: "Committed to clean code, testing, and continuous learning.",
-  },
-] as const;
+/** Your live address, used for social sharing tags. Change it if you add a custom domain. */
+export const SITE_URL = "https://portfolio-nine-gray-zbsddstqyf.vercel.app";
 
-export const expertiseSlides = [
+/**
+ * CONTACT FORM: paste your Formspree form ID between the quotes below
+ * (the part after https://formspree.io/f/). While it is empty, the form
+ * opens a pre-filled email instead.
+ */
+export const FORMSPREE_ID: string = "";
+
+export const about = [
+  "I'm Ayesha, a developer based in Pakistan. I build websites, online stores and business software.",
+  "I've been building for the web for over 4 years, using React, WordPress, Node.js, Django and FastAPI, and I add AI features where they help.",
+  "I also work with databases and cloud services, including Microsoft Azure and Cloudflare.",
+  "I'm an app developer too. I have gaming experience, and I've built games.",
+];
+
+export const services = [
   {
-    title: "Frontend Mastery",
-    description: "Building responsive, interactive user interfaces with modern frameworks.",
-    skills: ["React", "HTML", "Tailwind CSS", "JavaScript", "WordPress"],
+    title: "Websites and E-commerce",
+    description:
+      "Business websites and online stores, built with React or WordPress and WooCommerce. They work well on phones.",
   },
   {
-    title: "CMS and E-commerce",
-    description: "Creating content-driven business sites and online stores with WordPress tooling.",
-    skills: ["WordPress", "WooCommerce", "PHP", "Responsive Design", "Site Management"],
+    title: "Business Software and ERP",
+    description:
+      "Dashboards and internal systems for stock, sales, records and reporting, plus desktop apps.",
   },
   {
-    title: "Backend Excellence",
-    description: "Scalable server-side solutions and robust API development.",
-    skills: ["Node.js", "Express.js", "MongoDB", "FastAPI", "Django"],
+    title: "AI and LLM Integration",
+    description: "Chatbots, document search and automation built with OpenAI and LangChain.",
   },
   {
-    title: "Desktop Development",
-    description: "Building desktop applications and working efficiently with Microsoft tooling.",
-    skills: ["Visual Studio", "Windows Forms", "C#", ".NET", "MySQL"],
+    title: "Ads and Social Media",
+    description: "Meta Ads, Google Ads, Google setup, social media content and graphic design.",
   },
-  {
-    title: "AI Integration",
-    description: "Leveraging LLMs and machine learning for intelligent applications.",
-    skills: ["OpenAI API", "LangChain", "Vector DBs", "Prompt Engineering", "APIs"],
-  },
-  {
-    title: "Additional",
-    description: "Social media marketing and graphic designing.",
-    skills: ["Campaigns", "Hashtags", "Content", "Meta", "Adobe"],
-  },
-] as const;
+];
 
 export const skillGroups = [
   {
-    title: "Frontend Development",
+    title: "Frontend",
     skills: [
-      { name: "React", level: 95, short: "UI" },
-      { name: "HTML", level: 95, short: "FE" },
-      { name: "JavaScript", level: 85, short: "JS" },
-      { name: "Tailwind CSS", level: 92, short: "TW" },
-      { name: "WordPress", level: 90, short: "WP" },
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "HTML",
+      "Tailwind CSS",
+      "Responsive Design",
+      "WordPress",
+      "WooCommerce",
     ],
   },
   {
-    title: "Backend and APIs",
+    title: "Backend",
     skills: [
-      { name: "Node.js", level: 88, short: "ND" },
-      { name: "Express.js", level: 86, short: "EX" },
-      { name: "MongoDB", level: 84, short: "MG" },
-      { name: "FastAPI", level: 88, short: "API" },
-      { name: "Python", level: 85, short: "PY" },
-      { name: "Django", level: 82, short: "DJ" },
-      { name: ".NET", level: 84, short: ".N" },
-      { name: "PHP", level: 80, short: "PH" },
-      { name: "WooCommerce", level: 86, short: "WC" },
-      { name: "REST APIs", level: 90, short: "RS" },
+      "Node.js",
+      "Express.js",
+      "Python",
+      "Django",
+      "FastAPI",
+      "PHP",
+      "REST APIs",
+      "C#",
+      ".NET",
+      "Windows Forms",
     ],
   },
   {
-    title: "Desktop and Tools",
+    title: "AI / LLM",
+    skills: ["OpenAI API", "LangChain", "Prompt Engineering", "ML Integration"],
+  },
+  {
+    title: "Cloud",
+    skills: ["Microsoft Azure", "Cloudflare", "Vercel", "Streamlit Cloud", "GitHub Pages"],
+  },
+  {
+    title: "Databases",
+    skills: ["MongoDB", "MySQL", "Vector Databases"],
+  },
+  {
+    title: "Tools and Marketing",
     skills: [
-      { name: "Visual Studio", level: 88, short: "VS" },
-      { name: "Windows Forms", level: 82, short: "WF" },
-      { name: "MySQL", level: 80, short: "DB" },
-      { name: "Git and GitHub", level: 90, short: "GH" },
+      "Git and GitHub",
+      "Visual Studio",
+      "Site Management",
+      "Meta Ads",
+      "Social Campaigns",
+      "Content and Hashtags",
+      "Adobe",
     ],
   },
   {
-    title: "AI and LLM",
-    skills: [
-      { name: "OpenAI API and LangChain", level: 98, short: "AI" },
-      { name: "Vector Databases", level: 85, short: "VD" },
-      { name: "Prompt Engineering", level: 90, short: "PE" },
-      { name: "ML Integration", level: 80, short: "ML" },
-    ],
+    title: "Apps and Games",
+    skills: ["App Development", "Game Development", "Gaming Experience"],
   },
-] as const;
+];
+
+export const processSteps = [
+  {
+    title: "Discuss",
+    description: "We talk about your business, what you need, your budget and your timeline.",
+  },
+  {
+    title: "Build",
+    description: "I design and build it, and share progress so you can give feedback.",
+  },
+  {
+    title: "Launch",
+    description: "I put it online, check it on phones and computers, and hand it over.",
+  },
+  { title: "Support", description: "I help with fixes, updates and questions after launch." },
+];
+
+/**
+ * The section stays hidden while this list is empty. To show it, add real client quotes:
+ * { quote: "...", name: "...", role: "..." }
+ */
+export const testimonials: { quote: string; name: string; role: string }[] = [];
 
 export const contactMethods = [
   {
@@ -167,26 +177,40 @@ export const contactMethods = [
   },
 ] as const;
 
-export const categoryOrder: readonly ("All" | ProjectCategory)[] = [
-  "All",
-  "Client Work",
-  "Sample Builds",
-  "AI & LLM",
-  "Graphics",
-];
-
-export const featuredProjectIds = [41, 37, 39, 40, 38, 35, 34] as const;
-
 export const projects: Project[] = [
   {
-    id: 43,
-    title: "ERP Project",
+    id: 44,
+    title: "Madina Electric Autos",
     description:
-      "ERP software project for managing business operations, internal workflows, records, and reporting in one organized system.",
-    image: "erp.png",
-    technologies: ["ERP Software", "Dashboard", "Business Management"],
-    liveUrl: "#",
-    category: "Client Work",
+      "An electric scooter dealer needed a site it can update itself, so I built one with an admin backend where everything is editable. I also run its Meta Ads and Google Ads.",
+    image: "madina",
+    technologies: ["Website", "Admin Backend", "Meta Ads", "Google Ads"],
+    liveUrl: "https://madinaelectricautos.com",
+    category: "client",
+    mobileImage: "madina-mobile",
+    features: [],
+  },
+  {
+    id: 45,
+    title: "Zekra Sweets",
+    description:
+      "Bakery website for eggless cookies and khaari puffs, with delivery in Dubai, Sharjah and Ajman. I also run its Meta Ads.",
+    image: "zekra",
+    technologies: ["Bakery Website", "Meta Ads"],
+    liveUrl: "https://zekrasweets.com",
+    category: "client",
+    mobileImage: "zekra-mobile",
+    features: [],
+  },
+  {
+    id: 43,
+    title: "BakeryFlow ERP",
+    description:
+      "Bakery teams need purchasing, stock, production and sales in one place, so I built a single system for all of it.",
+    image: "bakeryflow",
+    technologies: ["ERP", "Dashboard", "Business Management"],
+    liveUrl: "",
+    category: "software",
     features: [
       "Business operations dashboard",
       "Internal workflow management",
@@ -195,30 +219,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 42,
-    title: "Cricket Auction Project",
-    description:
-      "Auction project for cricket teams, designed to manage player bidding, team budgets, and live auction activity.",
-    image: "auction.png",
-    technologies: ["Cricket Auction", "Team Bidding", "Dashboard"],
-    liveUrl: "#",
-    category: "Client Work",
-    features: [
-      "Player auction management",
-      "Team budget tracking",
-      "Live bidding workflow",
-      "Cricket team selection process",
-    ],
-  },
-  {
     id: 41,
-    title: "CreaseLive Cricket Software",
+    title: "Crease.Live",
     description:
-      "Cricket software with dedicated umpire, audience, and broadcast screens for managing live match experiences.",
-    image: "Cricket.png",
+      "Matches need scoring and displays kept in step, so I built umpire, LED audience, broadcast overlay and result screens.",
+    image: "crease",
     technologies: ["Cricket Software", "Live Scoring", "Broadcast Screen"],
     liveUrl: "https://creaselive.stride-events.net/",
-    category: "Client Work",
+    category: "software",
+    hideLink: true,
+    enlargeImage: "crease-full",
     features: [
       "Umpire screen for match control",
       "Audience display experience",
@@ -227,14 +237,47 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 3,
+    title: "Genius Estimate",
+    description:
+      "A construction estimating business needed to explain its services and collect enquiries, so I built its website.",
+    image: "genius",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    liveUrl: "https://www.geniusestimate.com/",
+    category: "client",
+    features: [
+      "Service overview",
+      "Contact and inquiry flow",
+      "Responsive design",
+      "Clean navigation",
+    ],
+  },
+  {
+    id: 39,
+    title: "The Shard Interiors",
+    description:
+      "Interiors buyers want to picture a style first, so I built a showroom-style site with collections and consultation requests.",
+    image: "shard",
+    technologies: ["Luxury Interiors UI", "Editorial Storytelling", "Responsive Design"],
+    liveUrl: "https://the-shard-interiors.vercel.app/",
+    category: "sample",
+    features: [
+      "Lifestyle-based browsing experience",
+      "Editorial collections and materials sections",
+      "Warm luxury showroom presentation",
+      "Consultation request journey",
+    ],
+  },
+  {
     id: 37,
     title: "Reve Living",
     description:
-      "Built a large luxury e-commerce website for Reve Living, focused on handcrafted beds and mattresses with cookie consent, tracking integrations, and a polished shopping journey.",
-    image: "reve.png",
+      "Online store for handcrafted beds and mattresses, with cookie consent and tracking set up.",
+    image: "reve",
     technologies: ["React", "Vite", "Cookiebot"],
     liveUrl: "https://www.reveliving.co.uk/",
-    category: "Client Work",
+    category: "client",
+    note: "No longer live",
     features: [
       "Large e-commerce storefront",
       "Luxury beds and mattresses catalog",
@@ -246,11 +289,11 @@ export const projects: Project[] = [
     id: 38,
     title: "Texvera",
     description:
-      "Built a professional textile sourcing website for Texvera, connecting global brands with trusted textile manufacturers across Pakistan.",
-    image: "taxvera.png",
+      "Company website that introduces global brands to textile manufacturers in Pakistan.",
+    image: "texvera",
     technologies: ["Business Website", "Responsive Design", "Textile Sourcing"],
     liveUrl: "https://www.texvera.com/",
-    category: "Client Work",
+    category: "client",
     features: [
       "Textile sourcing brand presence",
       "Product categories for linen, apparel, and denim",
@@ -260,12 +303,12 @@ export const projects: Project[] = [
   },
   {
     id: 1,
-    title: "Gotbae Agency Website",
-    description: "Made a website for GOTBAE agency.",
-    image: "GOTBAE.png",
+    title: "GOTBAE Agency Website",
+    description: "Website for the GOTBAE agency, showing its services and how to get in touch.",
+    image: "gotbae",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://www.gotbae.com/",
-    category: "Client Work",
+    category: "client",
     features: [
       "Modern responsive layout",
       "Services showcase",
@@ -276,11 +319,11 @@ export const projects: Project[] = [
   {
     id: 2,
     title: "MOT Services Website",
-    description: "Made a website for Access auto services.",
-    image: "MOT.png",
+    description: "Website for Access Auto Services, with MOT and garage service information.",
+    image: "mot",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://www.access-auto-services.co.uk/",
-    category: "Client Work",
+    category: "client",
     features: [
       "Booking and services information",
       "Mobile-friendly UI",
@@ -289,28 +332,13 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 3,
-    title: "Construction Estimation Website",
-    description: "Made a website for Genius Estimate.",
-    image: "GE.png",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    liveUrl: "https://www.geniusestimate.com/",
-    category: "Client Work",
-    features: [
-      "Service overview",
-      "Contact and inquiry flow",
-      "Responsive design",
-      "Clean navigation",
-    ],
-  },
-  {
     id: 4,
     title: "Nexokart",
-    description: "Made a networking and e-commerce website for Nexokart.",
-    image: "nexo.jpeg",
+    description: "Networking and online shopping website for Nexokart.",
+    image: "nexokart",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://www.nexokart.shop/",
-    category: "Client Work",
+    category: "client",
     features: [
       "Product catalog",
       "Shopping cart functionality",
@@ -319,34 +347,25 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 35,
-    title: "Nexo MLM Website",
-    description: "Built a specialized multi-level marketing platform for Nexokart.",
-    image: "nexo3.png",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    liveUrl: "https://www.nexocart.online/dashboard",
-    category: "Client Work",
-    features: ["MLM dashboard", "User management", "Earnings tracking", "Network visualization"],
-  },
-  {
     id: 5,
     title: "Palm Homes Gujrat",
-    description: "Made a real estate website for Palm Homes Gujrat.",
-    image: "palms.jpeg",
+    description:
+      "Real estate website for Palm Homes Gujrat, with property listings and contact forms.",
+    image: "palms",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://www.kunjwalcity.pk/",
-    category: "Client Work",
+    category: "client",
     features: ["Property listings", "Modern layout", "Contact forms", "Mobile responsive"],
   },
   {
     id: 24,
     title: "EVERKIND Home Support Ltd",
     description:
-      "Developed a professional website for EVERKIND Home Support Ltd, focused on home care and support services.",
-    image: "everkind.png",
+      "Website for EVERKIND Home Support Ltd, explaining its home care and support services.",
+    image: "everkind",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://www.everkindhc.co.uk/",
-    category: "Client Work",
+    category: "client",
     features: [
       "Modern responsive layout",
       "Care services showcase",
@@ -355,23 +374,13 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 32,
-    title: "Ultamine Pro Hub",
-    description: "Investment application for managing and tracking investments.",
-    image: "ultamine.png",
-    technologies: ["React", "Tailwind CSS", "TypeScript"],
-    liveUrl: "https://ultamine-pro-hub.vercel.app/",
-    category: "Client Work",
-    features: ["Investment tracking", "User dashboard", "Secure transactions", "Responsive design"],
-  },
-  {
     id: 34,
     title: "House of Serene",
-    description: "WordPress e-commerce site for high-end home decor and furniture.",
-    image: "house.png",
+    description: "WooCommerce store selling home decor and furniture.",
+    image: "house",
     technologies: ["WordPress", "WooCommerce", "PHP"],
     liveUrl: "https://house-of-serene.raisaaz.com/",
-    category: "Client Work",
+    category: "client",
     features: [
       "E-commerce functionality",
       "WordPress powered",
@@ -380,30 +389,183 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 39,
-    title: "The Shard Interiors",
-    description:
-      "Luxury interiors and furniture concept site built around warm materials, editorial storytelling, and consultation-led browsing.",
-    image: "shards.png",
-    technologies: ["Luxury Interiors UI", "Editorial Storytelling", "Responsive Design"],
-    liveUrl: "https://the-shard-interiors.vercel.app/",
-    category: "Sample Builds",
+    id: 46,
+    title: "SKN Hair Care",
+    description: "Online store for human hair toppers, closures, hairline halos and wigs.",
+    image: "skn",
+    technologies: ["E-commerce"],
+    liveUrl: "",
+    category: "client",
+    features: [],
+  },
+  {
+    id: 47,
+    title: "Dynamics Furniture",
+    description: "Online store for office furniture, including desks and ergonomic chairs.",
+    image: "dynamics",
+    technologies: ["E-commerce"],
+    liveUrl: "",
+    category: "client",
+    features: [],
+  },
+  {
+    id: 42,
+    title: "Cricket Auction Project",
+    description: "Software for running a cricket player auction, with bidding and team budgets.",
+    image: "auction",
+    technologies: ["Cricket Auction", "Team Bidding", "Dashboard"],
+    liveUrl: "",
+    category: "software",
     features: [
-      "Lifestyle-based browsing experience",
-      "Editorial collections and materials sections",
-      "Warm luxury showroom presentation",
-      "Consultation request journey",
+      "Player auction management",
+      "Team budget tracking",
+      "Live bidding workflow",
+      "Cricket team selection process",
     ],
+  },
+  {
+    id: 35,
+    title: "Nexo MLM Website",
+    description:
+      "Member dashboard for Nexokart's multi-level marketing network, with users and earnings.",
+    image: "nexo-mlm",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    liveUrl: "https://www.nexocart.online/dashboard",
+    category: "software",
+    features: ["MLM dashboard", "User management", "Earnings tracking", "Network visualization"],
+  },
+  {
+    id: 32,
+    title: "Ultamine Pro Hub",
+    description: "Web app for tracking and managing investments.",
+    image: "ultamine",
+    technologies: ["React", "Tailwind CSS", "TypeScript"],
+    liveUrl: "https://ultamine-pro-hub.vercel.app/",
+    category: "software",
+    features: ["Investment tracking", "User dashboard", "Secure transactions", "Responsive design"],
+  },
+  {
+    id: 12,
+    title: "AI Resume Screener",
+    description: "Reads resumes and ranks candidates using OpenAI.",
+    image: "resume",
+    technologies: ["Python", "Streamlit", "OpenAI"],
+    liveUrl: "https://ai-resume-screener-4guwkuwhezukxr3kfmfzhg.streamlit.app/",
+    category: "ai",
+    features: [
+      "Resume parsing and ranking",
+      "Keyword and skills matching",
+      "Export shortlisted candidates",
+    ],
+  },
+  {
+    id: 13,
+    title: "AI Code Review Bot",
+    description: "Reviews your code, suggests improvements and gives it a score.",
+    image: "code",
+    technologies: ["Python", "Streamlit", "OpenAI"],
+    liveUrl: "https://ai-code-review-bot-y2sxssxq5epese7wa4hdz2.streamlit.app/",
+    category: "ai",
+    features: ["Automatic code suggestions", "Style and security checks", "Quality scoring"],
+  },
+  {
+    id: 14,
+    title: "AI Customer Support Chatbot",
+    description: "Chatbot that answers common customer questions.",
+    image: "chatbot",
+    technologies: ["Python", "Streamlit", "OpenAI"],
+    liveUrl: "https://ai-customer-support-chatbot-zz6ph7hcgshjjhsnjwt3xn.streamlit.app/",
+    category: "ai",
+    features: ["FAQ automation", "Context-aware responses", "Custom knowledge base"],
+  },
+  {
+    id: 15,
+    title: "AI Trading Assistant",
+    description: "Shows stock prices and gives AI-written trading insights.",
+    image: "trading",
+    technologies: ["Python", "Streamlit", "OpenAI"],
+    liveUrl: "https://legaldocanalyzer-jdxrepts3b62mc8wmi7zg4.streamlit.app/",
+    category: "ai",
+    features: ["Market insights", "Signal explanations", "Risk notes"],
+  },
+  {
+    id: 16,
+    title: "AI PDF Search Assistant",
+    description: "Ask questions about your PDFs and get answers from the documents.",
+    image: "pdf",
+    technologies: ["Python", "Streamlit", "LangChain", "OpenAI"],
+    liveUrl: "https://ai-powered-pdf-search-assistant-mijmxyekxjk3vy2gc34duh.streamlit.app/",
+    category: "ai",
+    features: ["Multi-PDF ingestion", "Semantic search and Q&A", "Citations from sources"],
+  },
+  {
+    id: 17,
+    title: "AI Research Assistant",
+    description: "Searches Google and summarises the findings for research questions.",
+    image: "research",
+    technologies: ["Python", "Streamlit", "OpenAI"],
+    liveUrl: "https://ai-research-assistant-bxpghc3vjtnc7dchtn2sza.streamlit.app/",
+    category: "ai",
+    features: ["Web search integration", "Source summarization", "Answer synthesis"],
+  },
+  {
+    id: 18,
+    title: "AI Legal Document Analyzer",
+    description: "Answers questions based on the legal documents you provide.",
+    image: "legal",
+    technologies: ["Python", "Streamlit", "OpenAI"],
+    liveUrl: "https://legaldocanalyzer-2eqimkptod8qbmppb3hbho.streamlit.app/",
+    category: "ai",
+    features: ["Document ingestion", "Clause-level Q&A", "Cited answers"],
+  },
+  {
+    id: 19,
+    title: "AI LangChain AutoGPT",
+    description: "Writes YouTube video titles and scripts from your topic.",
+    image: "autogpt",
+    technologies: ["Python", "Streamlit", "LangChain", "OpenAI"],
+    liveUrl: "https://langchainautogpt-3ogwsonmuencvwexagdr7x.streamlit.app/",
+    category: "ai",
+    features: ["Task decomposition", "Content generation", "Editable outputs"],
+  },
+  {
+    id: 20,
+    title: "Multi-Agent AI Assistant",
+    description: "Several AI agents work together on questions that take more than one step.",
+    image: "agents",
+    technologies: ["Python", "Streamlit", "OpenAI"],
+    liveUrl: "https://aiq-asystem-bugtb9xdbb6znvz26v2ufq.streamlit.app/",
+    category: "ai",
+    features: ["Specialized agents", "Tool use and planning", "Multi-step reasoning"],
+  },
+  {
+    id: 21,
+    title: "Prompt Engineering Playground",
+    description: "Try out and compare AI prompts and see the results right away.",
+    image: "prompt",
+    technologies: ["Python", "Streamlit", "OpenAI"],
+    liveUrl: "https://promptplayground-kycfjb4ta7zagdtnfn7nyd.streamlit.app/",
+    category: "ai",
+    features: ["Prompt templates", "Real-time evaluation", "History and comparisons"],
+  },
+  {
+    id: 22,
+    title: "Company Future Predictor",
+    description: "Uses AI to analyse company trends and support business decisions.",
+    image: "predictor",
+    technologies: ["Python", "Streamlit", "OpenAI"],
+    liveUrl: "https://dyanyrpkmewmpxucjujcov.streamlit.app/",
+    category: "ai",
+    features: ["Future trend analysis", "Business insights", "Data-driven predictions"],
   },
   {
     id: 40,
     title: "The Building Supplies",
-    description:
-      "Architectural materials marketplace concept for sourcing finishes, vetted suppliers, and project-ready procurement inspiration.",
-    image: "building.png",
+    description: "Concept marketplace for finding building materials and suppliers.",
+    image: "building",
     technologies: ["Marketplace UI", "Catalog Design", "Material Discovery"],
     liveUrl: "https://thebuildingsupplies-8l2h.vercel.app/",
-    category: "Sample Builds",
+    category: "sample",
     features: [
       "Material library and category discovery",
       "Project-type procurement journeys",
@@ -414,275 +576,171 @@ export const projects: Project[] = [
   {
     id: 6,
     title: "Food Ordering Website",
-    description: "Food ordering website made with HTML, CSS, and JS.",
-    image: "food.png",
+    description: "Food ordering site where visitors browse a menu and add items to a cart.",
+    image: "food",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://ayesha-te.github.io/food/",
-    category: "Sample Builds",
+    category: "sample",
     features: ["Menu browsing", "Add to cart UX", "Responsive design"],
   },
   {
     id: 7,
     title: "E-Shop Storefront",
-    description:
-      "Amazon-style e-commerce site with product cards, categories, cart, and user login. Fully mobile responsive.",
-    image: "store.png",
+    description: "Amazon-style online store with categories, product cards, a cart and user login.",
+    image: "store",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://ayesha-te.github.io/store/",
-    category: "Sample Builds",
+    category: "sample",
     features: ["Product listing", "Categories and filters", "Cart interactions"],
   },
   {
     id: 8,
     title: "Airline Company UI",
-    description: "Custom airline company dashboard built with HTML, CSS, and JS.",
-    image: "airline.png",
+    description: "Dashboard design for an airline company.",
+    image: "airline",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://ayesha-te.github.io/airline/",
-    category: "Sample Builds",
+    category: "sample",
     features: ["Dashboard layout", "Reusable components", "Responsive design"],
   },
   {
     id: 9,
     title: "University Website",
-    description: "University website with full academic and campus content.",
-    image: "uni.png",
+    description: "Multi-page university website with academic and campus information.",
+    image: "uni",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://ayesha-te.github.io/University/",
-    category: "Sample Builds",
+    category: "sample",
     features: ["Multi-page navigation", "Content sections", "Mobile responsiveness"],
   },
   {
     id: 10,
     title: "TODO App",
-    description: "Task management website for students.",
-    image: "todo.png",
+    description: "To-do list for students to add, edit and delete tasks.",
+    image: "todo",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://ayesha-te.github.io/todo/",
-    category: "Sample Builds",
+    category: "sample",
     features: ["Add, edit, and delete tasks", "Local storage", "Responsive UI"],
   },
   {
     id: 11,
     title: "Brands Website",
-    description: "Made a website for brands with category-based browsing.",
-    image: "brands.png",
+    description: "Brand listing website with browsing by category.",
+    image: "brands",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://ayesha-te.github.io/webpage/",
-    category: "Sample Builds",
+    category: "sample",
     features: ["Brand categories", "Cards grid", "Responsive layout"],
   },
   {
     id: 29,
     title: "Rocket Style Forge",
-    description: "Camera-focused website showcasing products and specs.",
-    image: "j1.png",
+    description: "Camera showcase website with product details and specifications.",
+    image: "rocket",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://rocket-style-forge.vercel.app/",
-    category: "Sample Builds",
+    category: "sample",
     features: ["Product gallery", "Responsive product pages", "Search and filters"],
   },
   {
     id: 30,
     title: "Real Estate (Virid)",
-    description: "Real estate demo showcasing listings and property details.",
-    image: "j2.png",
+    description: "Sample real estate site with listings and property details.",
+    image: "virid",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://real-estate-nine-virid-74.vercel.app/",
-    category: "Sample Builds",
+    category: "sample",
     features: ["Property listings", "Contact and lead capture", "Responsive layouts"],
   },
   {
     id: 31,
     title: "RES Dusky",
-    description: "Real estate site example with modern UI and listing pages.",
-    image: "j3.png",
+    description: "Sample real estate site with a modern design and listing pages.",
+    image: "dusky",
     technologies: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://res-dusky.vercel.app/",
-    category: "Sample Builds",
+    category: "sample",
     features: ["Listings grid", "Property detail pages", "Mobile-first design"],
-  },
-  {
-    id: 12,
-    title: "AI Resume Screener",
-    description: "Automatically screens and ranks resumes using OpenAI.",
-    image: "rsum.jpg",
-    technologies: ["Python", "Streamlit", "OpenAI"],
-    liveUrl: "https://ai-resume-screener-4guwkuwhezukxr3kfmfzhg.streamlit.app/",
-    category: "AI & LLM",
-    features: [
-      "Resume parsing and ranking",
-      "Keyword and skills matching",
-      "Export shortlisted candidates",
-    ],
-  },
-  {
-    id: 13,
-    title: "AI Code Review Bot",
-    description: "Reviews code and gives improvements and scores.",
-    image: "code.jpg",
-    technologies: ["Python", "Streamlit", "OpenAI"],
-    liveUrl: "https://ai-code-review-bot-y2sxssxq5epese7wa4hdz2.streamlit.app/",
-    category: "AI & LLM",
-    features: ["Automatic code suggestions", "Style and security checks", "Quality scoring"],
-  },
-  {
-    id: 14,
-    title: "AI Customer Support Chatbot",
-    description:
-      "Smart chatbot that answers customer FAQs and general queries while reducing manual support work.",
-    image: "chatbot.jpg",
-    technologies: ["Python", "Streamlit", "OpenAI"],
-    liveUrl: "https://ai-customer-support-chatbot-zz6ph7hcgshjjhsnjwt3xn.streamlit.app/",
-    category: "AI & LLM",
-    features: ["FAQ automation", "Context-aware responses", "Custom knowledge base"],
-  },
-  {
-    id: 15,
-    title: "AI Trading Assistant",
-    description:
-      "Provides real-time stock market insights and analysis for traders and finance analysts.",
-    image: "trading.jpg",
-    technologies: ["Python", "Streamlit", "OpenAI"],
-    liveUrl: "https://legaldocanalyzer-jdxrepts3b62mc8wmi7zg4.streamlit.app/",
-    category: "AI & LLM",
-    features: ["Market insights", "Signal explanations", "Risk notes"],
-  },
-  {
-    id: 16,
-    title: "AI PDF Search Assistant",
-    description:
-      "Lets users ask questions from PDFs using LangChain and OpenAI, saving time on long documents.",
-    image: "pdf powered.jpg",
-    technologies: ["Python", "Streamlit", "LangChain", "OpenAI"],
-    liveUrl: "https://ai-powered-pdf-search-assistant-mijmxyekxjk3vy2gc34duh.streamlit.app/",
-    category: "AI & LLM",
-    features: ["Multi-PDF ingestion", "Semantic search and Q&A", "Citations from sources"],
-  },
-  {
-    id: 17,
-    title: "AI Research Assistant",
-    description:
-      "Answers research-based queries using Google Search and LLMs for students and researchers.",
-    image: "research2.jpg",
-    technologies: ["Python", "Streamlit", "OpenAI"],
-    liveUrl: "https://ai-research-assistant-bxpghc3vjtnc7dchtn2sza.streamlit.app/",
-    category: "AI & LLM",
-    features: ["Web search integration", "Source summarization", "Answer synthesis"],
-  },
-  {
-    id: 18,
-    title: "AI Legal Document Analyzer",
-    description:
-      "Simulates answers based on legal documents provided, useful for job seekers and law students.",
-    image: "ann.jpg",
-    technologies: ["Python", "Streamlit", "OpenAI"],
-    liveUrl: "https://legaldocanalyzer-2eqimkptod8qbmppb3hbho.streamlit.app/",
-    category: "AI & LLM",
-    features: ["Document ingestion", "Clause-level Q&A", "Cited answers"],
-  },
-  {
-    id: 19,
-    title: "AI LangChain AutoGPT",
-    description:
-      "Generates YouTube video titles and scripts from user input through an interactive Streamlit UI.",
-    image: "research.jpg",
-    technologies: ["Python", "Streamlit", "LangChain", "OpenAI"],
-    liveUrl: "https://langchainautogpt-3ogwsonmuencvwexagdr7x.streamlit.app/",
-    category: "AI & LLM",
-    features: ["Task decomposition", "Content generation", "Editable outputs"],
-  },
-  {
-    id: 20,
-    title: "Multi-Agent AI Assistant",
-    description:
-      "Combines multiple AI agents to answer complex queries and handle multi-step tasks.",
-    image: "q_A.jpg",
-    technologies: ["Python", "Streamlit", "OpenAI"],
-    liveUrl: "https://aiq-asystem-bugtb9xdbb6znvz26v2ufq.streamlit.app/",
-    category: "AI & LLM",
-    features: ["Specialized agents", "Tool use and planning", "Multi-step reasoning"],
-  },
-  {
-    id: 21,
-    title: "Prompt Engineering Playground",
-    description:
-      "Tests and tweaks prompts in real time to teach prompt engineering using OpenAI and Streamlit.",
-    image: "prompt.jpg",
-    technologies: ["Python", "Streamlit", "OpenAI"],
-    liveUrl: "https://promptplayground-kycfjb4ta7zagdtnfn7nyd.streamlit.app/",
-    category: "AI & LLM",
-    features: ["Prompt templates", "Real-time evaluation", "History and comparisons"],
-  },
-  {
-    id: 22,
-    title: "Company Future Predictor",
-    description:
-      "Predicts company trends and insights with AI-powered analysis to support better business decisions.",
-    image: "trading.jpg",
-    technologies: ["Python", "Streamlit", "OpenAI"],
-    liveUrl: "https://dyanyrpkmewmpxucjujcov.streamlit.app/",
-    category: "AI & LLM",
-    features: ["Future trend analysis", "Business insights", "Data-driven predictions"],
   },
   {
     id: 23,
     title: "Room Graphic Design",
     description: "Promotional room design concept.",
-    image: "adss.jpg",
+    image: "g-room",
     technologies: ["Photoshop", "Illustrator"],
-    liveUrl: "#",
-    category: "Graphics",
+    liveUrl: "",
+    category: "graphics",
     features: ["Branding", "Poster and flyer layout", "High-res export"],
   },
   {
     id: 36,
     title: "KFC Marketing Banner",
     description: "Fast-food promotional graphic for KFC.",
-    image: "kfc.jpg",
+    image: "g-kfc",
     technologies: ["Photoshop", "Illustrator"],
-    liveUrl: "#",
-    category: "Graphics",
+    liveUrl: "",
+    category: "graphics",
     features: ["Food photography composition", "Bold CTAs", "Print-ready design"],
   },
   {
     id: 25,
     title: "Marketing 2Design",
     description: "Retail market promotional visual.",
-    image: "market 2.jpg",
+    image: "g-market2",
     technologies: ["Photoshop", "Illustrator"],
-    liveUrl: "#",
-    category: "Graphics",
+    liveUrl: "",
+    category: "graphics",
     features: ["Product highlights", "Price tags and badges", "Responsive social sizes"],
   },
   {
     id: 26,
     title: "Market Design",
     description: "Alternate retail market creative variation.",
-    image: "market (2).jpg",
+    image: "g-market",
     technologies: ["Photoshop", "Illustrator"],
-    liveUrl: "#",
-    category: "Graphics",
+    liveUrl: "",
+    category: "graphics",
     features: ["Variant layout", "Color theme exploration", "High clarity typography"],
   },
   {
     id: 27,
     title: "Furniture Catalog",
     description: "Elegant furniture catalog spread.",
-    image: "Furniture.jpg",
+    image: "g-furniture",
     technologies: ["Photoshop", "Illustrator"],
-    liveUrl: "#",
-    category: "Graphics",
+    liveUrl: "",
+    category: "graphics",
     features: ["Lifestyle mockups", "Clean typography", "Print-ready assets"],
   },
   {
     id: 28,
     title: "Stationary Set",
     description: "Stationary set design concept.",
-    image: "Stationary.jpg",
+    image: "g-stationary",
     technologies: ["Photoshop", "Illustrator"],
-    liveUrl: "#",
-    category: "Graphics",
+    liveUrl: "",
+    category: "graphics",
     features: ["Letterhead and cards", "Brand consistency", "High-res export"],
   },
 ];
+
+export const featuredProjectIds: number[] = [44, 45, 43, 41, 3, 39];
+
+export const featuredProjects = featuredProjectIds.map(
+  (id) => projects.find((project) => project.id === id)!,
+);
+
+export const otherProjects = projects.filter(
+  (project) => project.category !== "graphics" && !featuredProjectIds.includes(project.id),
+);
+
+export const graphics = projects.filter((project) => project.category === "graphics");
+
+export const projectFilters = [
+  { id: "all", label: "All" },
+  { id: "client", label: "Client Websites" },
+  { id: "software", label: "Business Software" },
+  { id: "ai", label: "AI Projects" },
+  { id: "sample", label: "Sample Builds" },
+] as const;
