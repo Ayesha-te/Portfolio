@@ -33,7 +33,7 @@ export function Services() {
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills">
+    <Section id="skills" title="Skills" tinted>
       <div className="grid gap-5 md:grid-cols-2">
         {skillGroups.map((group) => (
           <div key={group.title} className={cn(cardClass, "p-6")}>
@@ -54,7 +54,7 @@ export function Skills() {
 
 export function Process() {
   return (
-    <Section id="process" title="How I work" tinted>
+    <Section id="process" title="How I work">
       <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {processSteps.map((step, index) => (
           <li key={step.title} className={cn(cardClass, "p-6")}>

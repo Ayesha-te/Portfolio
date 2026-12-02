@@ -4,6 +4,7 @@ import { Contact } from "@/components/site/Contact";
 import { FloatingWhatsApp, Footer } from "@/components/site/Footer";
 import { Graphics } from "@/components/site/Graphics";
 import { Hero } from "@/components/site/Hero";
+import { Marketing } from "@/components/site/Marketing";
 import { About, Process, Services, Skills, Testimonials } from "@/components/site/InfoSections";
 import { Navbar } from "@/components/site/Navbar";
 import { SelectedWork } from "@/components/site/SelectedWork";
@@ -31,6 +32,7 @@ function Index() {
         <SelectedWork />
         <AllProjects />
         <Services />
+        <Marketing />
         <Skills />
         <Process />
         <Testimonials />

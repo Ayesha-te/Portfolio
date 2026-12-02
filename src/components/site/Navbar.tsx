@@ -5,10 +5,14 @@ import { containerClass, primaryButtonClass } from "./shared";
 
 export const navLinks = [
   ["Work", "#work"],
+  ["Websites", "#websites"],
+  ["Apps", "#apps"],
   ["Services", "#services"],
+  ["Marketing", "#marketing"],
   ["Skills", "#skills"],
   ["Process", "#process"],
   ["About", "#about"],
+  ["Graphics", "#graphics"],
   ["Contact", "#contact"],
 ] as const;
 
@@ -22,7 +26,7 @@ export function Navbar() {
           Ayesha<span className="text-accent">.</span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 xl:flex">
           {navLinks.map(([label, href]) => (
             <a
               key={href}
@@ -34,13 +38,13 @@ export function Navbar() {
           ))}
         </nav>
 
-        <a href="#contact" className={cn(primaryButtonClass, "min-h-11 px-5 py-2 text-sm lg:ml-5")}>
+        <a href="#contact" className={cn(primaryButtonClass, "min-h-11 px-5 py-2 text-sm xl:ml-5")}>
           Hire me
         </a>
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-border lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-border xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -51,7 +55,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-border lg:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-border xl:hidden">
           <ul className={cn(containerClass, "py-2")}>
             {navLinks.map(([label, href]) => (
               <li key={href}>

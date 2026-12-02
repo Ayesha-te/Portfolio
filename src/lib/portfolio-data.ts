@@ -1,4 +1,4 @@
-export type ProjectCategory = "client" | "software" | "ai" | "sample" | "graphics";
+export type ProjectCategory = "client" | "software" | "ai" | "app" | "sample" | "graphics";
 
 export type Project = {
   id: number;
@@ -18,6 +18,8 @@ export type Project = {
   /** Only add real numbers here. Shown on Selected Work cards. */
   result?: string;
   mobileImage?: string;
+  /** Show the image inside a phone frame (for app and game screenshots). */
+  phoneScreen?: boolean;
   enlargeImage?: string;
 };
 
@@ -46,7 +48,7 @@ export const about = [
   "I'm Ayesha, a developer based in Pakistan. I build websites, online stores and business software.",
   "I've been building for the web for over 4 years, using React, WordPress, Node.js, Django and FastAPI, and I add AI features where they help.",
   "I also work with databases and cloud services, including Microsoft Azure and Cloudflare.",
-  "I'm an app developer too. I have gaming experience, and I've built games.",
+  "I'm an app developer too, working with Flutter and React Native. I have gaming experience, and I've built games.",
 ];
 
 export const services = [
@@ -69,6 +71,38 @@ export const services = [
     description: "Meta Ads, Google Ads, Google setup, social media content and graphic design.",
   },
 ];
+
+/** Real numbers from screenshots you shared (Zekra Sweets). Edit freely. */
+export const marketing = {
+  title: "Social media marketing",
+  intro:
+    "I run Meta Ads and manage Instagram for small businesses. The aim is simple: more customers and more paid orders, not only more visitors.",
+  stats: [
+    { value: "12", label: "website purchases from two Meta Ads campaigns" },
+    { value: "47", label: "orders in the shop" },
+    { value: "40", label: "orders completed" },
+    { value: "AED 2,634", label: "shop revenue, cancelled orders excluded" },
+  ],
+  shots: [
+    {
+      image: "mkt-ads",
+      alt: "Meta Ads Manager table for Zekra Sweets showing website purchases, cost per purchase, amount spent, impressions and reach",
+      caption:
+        "Meta Ads Manager for Zekra Sweets. One campaign got 5 website purchases at AED 116.47 each, the other 7 at AED 44.31 each.",
+    },
+    {
+      image: "mkt-orders",
+      alt: "Zekra Sweets admin dashboard showing 47 total orders, 5 open, 40 completed and AED 2,634.24 revenue",
+      caption: "The Zekra Sweets shop admin: 47 orders, 40 completed, AED 2,634.24 in revenue.",
+    },
+    {
+      image: "mkt-instagram",
+      alt: "Instagram profile of Zekra Sweets with 54 posts and 95 followers",
+      caption: "The Zekra Sweets Instagram page, which sends customers to the website.",
+    },
+  ],
+  note: "Numbers come from Meta Ads Manager and the shop's admin for Zekra Sweets. The order and revenue totals cover the whole shop, not only orders from ads.",
+};
 
 export const skillGroups = [
   {
@@ -105,7 +139,14 @@ export const skillGroups = [
   },
   {
     title: "Cloud",
-    skills: ["Microsoft Azure", "Cloudflare", "Vercel", "Streamlit Cloud", "GitHub Pages"],
+    skills: [
+      "Microsoft Azure",
+      "Cloudflare",
+      "Firebase",
+      "Vercel",
+      "Streamlit Cloud",
+      "GitHub Pages",
+    ],
   },
   {
     title: "Databases",
@@ -125,7 +166,14 @@ export const skillGroups = [
   },
   {
     title: "Apps and Games",
-    skills: ["App Development", "Game Development", "Gaming Experience"],
+    skills: [
+      "Flutter",
+      "React Native",
+      "Expo",
+      "App Development",
+      "Game Development",
+      "Gaming Experience",
+    ],
   },
 ];
 
@@ -450,6 +498,70 @@ export const projects: Project[] = [
     features: ["Investment tracking", "User dashboard", "Secure transactions", "Responsive design"],
   },
   {
+    id: 48,
+    title: "Smart Canteen App",
+    description:
+      "Mobile app for a canteen. Customers sign in with their phone number and password.",
+    image: "app-canteen",
+    enlargeImage: "app-canteen",
+    phoneScreen: true,
+    technologies: ["Mobile App"],
+    liveUrl: "",
+    category: "app",
+    features: [],
+  },
+  {
+    id: 49,
+    title: "Patient Health Care App",
+    description:
+      "Carestead keeps a patient's health details in one place: medical history, allergies, medications and documents. It also has dose tracking, a symptom checker, an emergency card and a QR health passport.",
+    image: "app-care",
+    enlargeImage: "app-care",
+    phoneScreen: true,
+    technologies: ["Mobile App", "Health"],
+    liveUrl: "",
+    category: "app",
+    features: [],
+  },
+  {
+    id: 50,
+    title: "Shoo Game",
+    description: "Puzzle game with cute animals on a grid. It has levels, lives and hints.",
+    image: "game-shoo",
+    enlargeImage: "game-shoo",
+    phoneScreen: true,
+    technologies: ["Mobile Game", "Android"],
+    liveUrl: "",
+    category: "app",
+    features: [],
+  },
+  {
+    id: 51,
+    title: "Boltz Game",
+    description:
+      "Colour-sorting puzzle game. You move the nuts between bolts until each bolt holds one colour. It has levels, coins, hints, undo and restart.",
+    image: "game-boltz",
+    enlargeImage: "game-boltz",
+    phoneScreen: true,
+    technologies: ["Mobile Game", "Android"],
+    liveUrl: "",
+    category: "app",
+    features: [],
+  },
+  {
+    id: 52,
+    title: "FASS Tailoring App",
+    description:
+      "App for finding a tailor. Customers browse tailors, fabrics and designs, order custom kandura or alterations, and follow their orders.",
+    image: "app-fass",
+    enlargeImage: "app-fass",
+    phoneScreen: true,
+    technologies: ["Mobile App", "React Native", "Expo"],
+    liveUrl: "",
+    category: "app",
+    features: [],
+  },
+  {
     id: 12,
     title: "AI Resume Screener",
     description: "Reads resumes and ranks candidates using OpenAI.",
@@ -747,6 +859,7 @@ export const projectFilters = [
   { id: "client", label: "Client Websites" },
   { id: "software", label: "Business Software" },
   { id: "ai", label: "AI Projects" },
+  { id: "app", label: "Apps and Games" },
   { id: "sample", label: "Sample Builds" },
 ] as const;
 

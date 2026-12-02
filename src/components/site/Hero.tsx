@@ -17,8 +17,8 @@ export function Hero() {
         {profile.availability}
       </p>
       <h1 className="mx-auto mt-7 max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-        I build websites, <span className="whitespace-nowrap">e-commerce</span> and business software
-        for small businesses
+        I build websites, <span className="whitespace-nowrap">e-commerce</span> and business
+        software for small businesses
       </h1>
       <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">
         Tell me what your business needs. I'll build it, put it online and help you after launch.
