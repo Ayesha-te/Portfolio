@@ -79,9 +79,9 @@ export const marketing = {
     "I run Meta Ads and manage Instagram for small businesses. The aim is simple: more customers and more paid orders, not only more visitors.",
   stats: [
     { value: "12", label: "website purchases from two Meta Ads campaigns" },
-    { value: "47", label: "orders in the shop" },
-    { value: "40", label: "orders completed" },
-    { value: "AED 2,634", label: "shop revenue, cancelled orders excluded" },
+    { value: "55", label: "orders in the shop" },
+    { value: "49", label: "orders completed" },
+    { value: "AED 2,822", label: "shop revenue, cancelled orders excluded" },
   ],
   shots: [
     {
@@ -92,8 +92,8 @@ export const marketing = {
     },
     {
       image: "mkt-orders",
-      alt: "Zekra Sweets admin dashboard showing 47 total orders, 5 open, 40 completed and AED 2,634.24 revenue",
-      caption: "The Zekra Sweets shop admin: 47 orders, 40 completed, AED 2,634.24 in revenue.",
+      alt: "Zekra Sweets admin dashboard showing 55 total orders, 0 open, 49 completed and AED 2,822.20 revenue",
+      caption: "The Zekra Sweets shop admin: 55 orders, 49 completed, AED 2,822.20 in revenue.",
     },
     {
       image: "mkt-instagram",
